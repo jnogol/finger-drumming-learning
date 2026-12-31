@@ -31,3 +31,15 @@ Sobre HTTP (sin HTTPS) el service worker no se registra, así que la app se sirv
 
 - **Colores de mano**: `--left` (azul) = mano izquierda; `--right` (verde) = mano derecha. El ámbar/naranja (`--warn`) se reserva exclusivamente para avisos: última vuelta del modo Practicar y audio parado. En la última vuelta **todas** las franjas de los pads pasan a ámbar, por eso ninguna mano puede usar naranja (dejarían de distinguirse las manos).
 - Los colores viven como variables CSS en `css/style.css` y se referencian con `var(--…)`; evita valores de color hardcodeados en CSS o JS.
+
+## Estilo visual
+
+Referencia: negro cálido, luz de un foco, crema, cromo y latón. La app debe parecer un instrumento, no un panel de administración.
+
+- **Paleta**: fondo negro cálido (`--bg`, `--bg2`) y texto crema (`--text`). No uses grises azulados ni negro puro.
+- **Papel de cada color**: el crema (`--accent`) es el único acento (botón principal, lección siguiente, «perfecto», celdas activas de la rejilla sin mano). El rojo (`--bad`) es solo para fallos. Azul, verde y ámbar tienen el papel descrito arriba. No añadas un segundo color de acento.
+- **Tipografía**: el texto corrido usa la fuente del sistema. La condensada en mayúsculas (`--display`, Oswald, guardada en `fonts/`) se reserva para lo que se lee de un vistazo: nombre de la app, títulos `h1` y `h2`, número de tempo, cuenta atrás y nombres de los pads. Nunca para párrafos ni botones. Los `h2` van en mayúsculas, con espaciado amplio y una línea fina debajo.
+- **Pads**: redondos, con casco negro mate y aro metálico (`--metal`). Los melódicos llevan la piel más clara y la tónica, el aro crema. La franja del color de mano va en la parte inferior.
+- **Formas**: solo los radios `--radius-s`, `--radius` y `--radius-lg`, más los círculos. Sin píldoras (pestañas, insignias, avisos) ni degradados decorativos. Las cajas con fondo propio se reservan para lo que muestra algo en vivo (evaluación, rejilla) o flota (modal, guía).
+- **Estructura**: las secciones se separan con títulos y líneas finas, no envolviendo cada bloque en una tarjeta. Las listas de elementos (p. ej. lecciones) van en filas.
+- **Fondos**: sin imágenes ni ilustraciones de fondo; estorban al contenido. La única atmósfera es la luz cenital suave de `body`.

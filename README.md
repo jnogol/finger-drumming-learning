@@ -25,6 +25,8 @@ Copyright © 2026 jnogol
 
 Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la [GNU Affero General Public License](LICENSE), versión 3 o posterior, publicada por la Free Software Foundation. Si ofreces una versión modificada a través de una red, tienes que poner su código fuente a disposición de sus usuarios.
 
+La tipografía Oswald (`fonts/`) se distribuye bajo la SIL Open Font License 1.1 (ver `fonts/OFL.txt`), no bajo la licencia del programa.
+
 ---
 
 Proyecto personal, sin afiliación con Native Instruments. «Maschine» es una marca de sus respectivos propietarios y se menciona solo para describir la disposición de los pads.
