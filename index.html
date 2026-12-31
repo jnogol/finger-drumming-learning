@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Finger Dojo</title>
+  <meta name="description" content="Aprende y practica finger drumming en el iPad">
+  <meta name="theme-color" content="#14161c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Finger Dojo">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="view-home">
+  <header class="topbar">
+    <a class="brand" href="#/">Finger <b>Dojo</b></a>
+    <nav class="tabs">
+      <a href="#/" data-tab="home">Aprender</a>
+      <a href="#/libre" data-tab="free">Tocar libre</a>
+      <a href="#/ajustes" data-tab="settings">Ajustes</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section id="panel" class="panel"></section>
+    <section id="padArea" class="pad-area">
+      <div id="countOverlay" class="count-overlay" aria-hidden="true"></div>
+      <div id="pads" class="pads" role="group" aria-label="Pads"></div>
+    </section>
+  </main>
+
+  <button id="audioBanner" class="audio-banner" type="button" hidden>🔇 El sonido está parado. Toca aquí para activarlo</button>
+  <div id="modal" class="modal" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
