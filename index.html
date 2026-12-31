@@ -23,6 +23,7 @@
       <a href="#/libre" data-tab="free">Tocar libre</a>
       <a href="#/ajustes" data-tab="settings">Ajustes</a>
     </nav>
+    <button id="help" type="button" aria-label="Abrir ayuda" aria-haspopup="dialog">?</button>
   </header>
 
   <main class="layout">
@@ -32,6 +33,66 @@
       <div id="pads" class="pads" role="group" aria-label="Pads"></div>
     </section>
   </main>
+
+  <dialog id="guide" aria-label="Guía de Finger Dojo">
+    <div class="guide-head">
+      <strong>Finger Dojo</strong>
+      <button class="btn ghost" id="dismissGuide">Saltar</button>
+    </div>
+    <div id="slides">
+      <section>
+        <h2>Toca tu primer bombo</h2>
+        <p>Cada cuadrado es un <b>pad</b> que suena al tocarlo. Prueba el <b>1</b>, abajo a la izquierda. Se llama <b>Kick</b> y suena grave.</p>
+        <div class="guide-stage">
+          <div class="guide-grid"></div>
+          <span class="guide-note" role="status">Toca el pad azul</span>
+        </div>
+      </section>
+      <section>
+        <h2>¿Con qué dedo?</h2>
+        <p>Usa el <b>dedo medio de la mano izquierda</b>. Toca el 1 y levanta el dedo enseguida, como en el dibujo.</p>
+        <div class="guide-stage">
+          <button class="guide-kick finger-pad" aria-label="Tocar el bombo">1 · Kick</button>
+          <svg class="guide-hand" viewBox="0 0 200 160" aria-hidden="true">
+            <circle cx="92" cy="14" r="13" fill="none" stroke="var(--left)" stroke-width="3"/>
+            <g stroke="#19212d" stroke-width="3" stroke-linejoin="round">
+              <path fill="#c6d3e6" d="M56 159 Q36 136 33 104 L20 61 C17 47 33 43 38 56 L51 85 L45 32 C44 17 62 16 65 30 L73 73 L80 14 C82 -1 102 -1 103 15 L103 70 L116 32 C121 17 139 24 135 38 L125 91 L150 70 C164 60 175 74 164 86 L142 114 Q129 142 114 151 L114 159"/>
+              <path fill="var(--left)" d="M73 73 L80 14 C82 -1 102 -1 103 15 L103 70" />
+              <rect x="85" y="9" width="13" height="17" rx="6" fill="#def2ff" stroke="none"/>
+            </g>
+          </svg>
+          <span class="guide-note" role="status">Azul = mano izquierda · m = medio</span>
+        </div>
+      </section>
+      <section>
+        <h2>Escucha cuatro golpes</h2>
+        <p>Pulsa <b>Escuchar</b> y cuenta «uno, dos, tres, cuatro». El clic marca el ritmo. El bombo suena a la vez que cada clic.</p>
+        <div class="guide-stage">
+          <div class="guide-count" aria-hidden="true"></div>
+          <div class="guide-kick">1 · Kick</div>
+          <button class="btn play-example">▶ Escuchar</button>
+        </div>
+      </section>
+      <section>
+        <h2>Ahora toca tú</h2>
+        <p>Pulsa <b>Empezar</b>. Primero escucha cuatro clics. Cuando veas <b>¡Toca!</b>, toca el pad azul con cada clic.</p>
+        <div class="guide-stage">
+          <div class="guide-count" aria-hidden="true"></div>
+          <button class="guide-kick" aria-label="Tocar el bombo">1 · Kick</button>
+          <span class="guide-note" role="status">Cuatro clics de espera y cuatro golpes</span>
+          <button class="btn play-example">▶ Empezar</button>
+        </div>
+      </section>
+    </div>
+    <div class="guide-actions">
+      <button class="btn ghost" id="prevSlide">Atrás</button>
+      <span id="slideCount" aria-live="polite"></span>
+      <button class="btn primary" id="nextSlide">Siguiente</button>
+    </div>
+    <details id="tips" class="card">
+      <summary>Consejos de técnica y práctica</summary>
+    </details>
+  </dialog>
 
   <button id="audioBanner" class="audio-banner" type="button" hidden>🔇 El sonido está parado. Toca aquí para activarlo</button>
   <div id="modal" class="modal" hidden></div>

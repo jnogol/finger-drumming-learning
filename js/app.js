@@ -193,8 +193,8 @@ function buildPads() {
     }
   }
   window.addEventListener('keydown', (e) => {
-    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target.matches('input, select, textarea')) return;
+    if (guide.open || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.matches('input, select, textarea, #help')) return;
     const i = KEYS.indexOf(e.key.toLowerCase());
     if (i >= 0) {
       e.preventDefault();
@@ -246,6 +246,7 @@ function playPadSound(i, t, vel) {
 }
 
 function hitPad(i, vel) {
+  if (guide.open) return;
   audio.ensure();
   playPadSound(i, audio.now, vel);
   flashPad(i, 'hit');
@@ -396,10 +397,6 @@ function renderHome() {
           <div><b>${passed}/${ALL_LESSONS.length}</b><span>lecciones</span></div>
         </div>
       </div>
-      <details class="card intro" ${isNew ? 'open' : ''}>
-        <summary>Antes de empezar: técnica básica (léelo una vez)</summary>
-        <ol>${INTRO.map((s) => `<li><b>${esc(s.title)}.</b> ${esc(s.text)}</li>`).join('')}</ol>
-      </details>
       ${UNITS.map(
         (u) => `
         <h2>${esc(u.title)}</h2>
@@ -1050,9 +1047,163 @@ $('#modal').addEventListener('click', (e) => {
   if (e.target.id === 'modal') closeModal();
 });
 
+// ---------- guía de inicio y ayuda ----------
+const guide = $('#guide');
+const slides = $('#slides');
+const tips = $('#tips');
+const prevSlide = $('#prevSlide');
+const nextSlide = $('#nextSlide');
+let slideIndex = 0;
+
+tips.insertAdjacentHTML('beforeend', INTRO.map(({ title, text }) =>
+  `<details><summary>${esc(title)}</summary><p>${esc(text)}</p></details>`
+).join(''));
+
+const pulse = ALL_LESSONS.find(l => l.id === 'pulso');
+const grid = $('.guide-grid');
+for (let row = 3; row >= 0; row--) {
+  for (let col = 0; col < 4; col++) {
+    const i = row * 4 + col;
+    const button = document.createElement('button');
+    button.dataset.pad = i;
+    button.textContent = i + 1;
+    button.setAttribute('aria-label', `Pad ${i + 1}, ${DRUM_PADS[i].name}`);
+    if (!i) {
+      button.className = 'guide-kick';
+      button.innerHTML = '1<br>Kick';
+    }
+    grid.append(button);
+  }
+}
+
+function flashExample(pad) {
+  pad.classList.add('struck');
+  clearTimeout(pad.flashTimer);
+  pad.flashTimer = setTimeout(() => pad.classList.remove('struck'), 220);
+}
+
+const example = new Sequencer(audio, {
+  sound(ev, t) { audio.drum('kick', t, 0.85); },
+  onNote() { flashExample($('.guide-kick', slides.children[slideIndex])); },
+  onCount(n) {
+    markBeat(n);
+    $('.guide-note', slides.children[slideIndex]).textContent = n === 4 ? '4 · Entra en el siguiente clic' : 'Espera · ' + n + ' de 4';
+  },
+  onStep(step) {
+    if (step % 4) return;
+    markBeat(step / 4 + 1);
+    if (example.mode === 'practice') $('.guide-note', slides.children[slideIndex]).textContent = '¡Toca!';
+  },
+  onEnd(stats) {
+    stopExample();
+    if (example.mode === 'practice') {
+      const hits = stats.perfect + stats.good + stats.ok;
+      $('.guide-note', slides.children[slideIndex]).textContent = hits === 4
+        ? '¡Los cuatro golpes a tiempo!'
+        : `${hits} de 4 a tiempo. Prueba otra vez.`;
+    }
+  },
+});
+
+function markBeat(n) {
+  $$('.guide-count span', slides.children[slideIndex]).forEach((el, i) => el.classList.toggle('current', i + 1 === n));
+}
+
+function stopExample() {
+  example.stop(true);
+  markBeat(0);
+  $$('.play-example').forEach(button => button.textContent = button.dataset.label);
+  $('.guide-note', slides.lastElementChild).textContent = 'Cuatro clics de espera y cuatro golpes';
+}
+
+$$('.play-example').forEach(button => {
+  const stage = button.parentElement;
+  const practice = !!$('button.guide-kick', stage);
+  $('.guide-count', stage).innerHTML = [1, 2, 3, 4].map(n => `<span>${n}</span>`).join('');
+  button.dataset.label = button.textContent;
+  button.onclick = () => {
+    if (example.running) return stopExample();
+    button.textContent = '■ Parar';
+    example.start({
+      mode: practice ? 'practice' : 'demo', pattern: compileLesson(pulse),
+      bpm: pulse.bpm, loops: 1, countIn: practice ? 4 : 0, offsetMs: settings.offsetMs,
+    });
+  };
+});
+
+$$('.guide-grid button, button.guide-kick').forEach(button => {
+  function tap() {
+    const i = Number(button.dataset.pad || 0);
+    audio.ensure();
+    audio.drum(DRUM_PADS[i].id, audio.now, 0.85);
+    flashExample(button);
+    if (grid.contains(button)) {
+      $('.guide-note', grid.parentElement).textContent = i
+        ? `${DRUM_PADS[i].name} · Ahora prueba el 1` : '¡Ese es el bombo!';
+    }
+    if (example.running) example.judge(() => true);
+  }
+  button.onpointerdown = tap;
+  button.onclick = e => { if (!e.detail) tap(); };
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && guide.open) stopExample();
+});
+
+function updateSlide() {
+  stopExample();
+  const count = slides.children.length;
+  slideIndex = clamp(Math.round(slides.scrollLeft / slides.clientWidth), 0, count - 1);
+  prevSlide.disabled = slideIndex === 0;
+  nextSlide.textContent = slideIndex === count - 1
+    ? (state.view === 'home' ? 'Ir a «El pulso»' : 'Listo') : 'Siguiente';
+  $('#slideCount').textContent = `${slideIndex + 1} de ${count}`;
+  [...slides.children].forEach((slide, i) => slide.inert = i !== slideIndex);
+}
+
+function showGuide(firstVisit) {
+  $('.guide-note', grid.parentElement).textContent = 'Toca el pad azul';
+  tips.hidden = firstVisit;
+  tips.open = false;
+  $('#dismissGuide').textContent = firstVisit ? 'Saltar' : 'Cerrar';
+  guide.showModal();
+  guide.scrollTop = 0;
+  slides.scrollTo({ left: 0, behavior: 'instant' });
+  updateSlide();
+}
+
+function moveSlide(delta) {
+  slides.scrollBy({ left: delta * slides.clientWidth });
+}
+
+slides.addEventListener('scroll', () => {
+  if (guide.open && Math.round(slides.scrollLeft / slides.clientWidth) !== slideIndex) updateSlide();
+});
+prevSlide.onclick = () => moveSlide(-1);
+nextSlide.onclick = () => {
+  if (slideIndex < slides.children.length - 1) return moveSlide(1);
+  dismissGuide();
+  if (state.view === 'home') location.hash = '#/leccion/' + pulse.id;
+};
+guide.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    moveSlide(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+function dismissGuide() {
+  stopExample();
+  store.set('guide', { seen: true });
+  guide.close();
+}
+guide.addEventListener('cancel', dismissGuide);
+$('#dismissGuide').onclick = dismissGuide;
+$('#help').onclick = () => showGuide(false);
+
 buildPads();
 window.addEventListener('hashchange', route);
 route();
+if (!store.get('guide', {}).seen && !Object.keys(progress).length) showGuide(true);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});

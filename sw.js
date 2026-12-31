@@ -1,6 +1,6 @@
 // Service worker: guarda la app para usarla sin conexión.
 // Sube la versión al cambiar cualquier archivo para que el iPad descargue la nueva.
-const CACHE = 'finger-dojo-v4';
+const CACHE = 'finger-dojo-v6';
 const ASSETS = [
   './',
   'index.html',
