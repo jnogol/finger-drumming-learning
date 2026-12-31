@@ -7,7 +7,7 @@
   --muted: #9aa2b4;
   --accent: #7cf29c;
   --left: #4da3ff;
-  --right: #ff9f43;
+  --right: #3ddc84; /* verde; el naranja/ámbar se reserva para avisos (última vuelta, audio parado) */
   --hit: #ffffff;
   --bad: #ff5d73;
   --ok: #ffd166;
@@ -191,7 +191,7 @@ details.card[open] > summary { margin-bottom: 0.5rem; }
 .ncell.on.accent { box-shadow: 0 0 0 2px #fff inset; }
 .ncell.sustain { background: rgba(124, 242, 156, 0.35); }
 .ncell.sustain.hand-L { background: rgba(77, 163, 255, 0.35); }
-.ncell.sustain.hand-R { background: rgba(255, 159, 67, 0.35); }
+.ncell.sustain.hand-R { background: rgba(61, 220, 132, 0.35); }
 .nhead.now, .ncell.now { outline: 2px solid #fff; outline-offset: -1px; }
 .nhead.now { color: #fff; }
 

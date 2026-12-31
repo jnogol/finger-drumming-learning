@@ -15,7 +15,7 @@ export const INTRO = [
   },
   {
     title: 'Reparte el trabajo entre las dos manos',
-    text: 'Regla de partida: la mano izquierda toca kick y snare (fila de abajo, pads 1 y 2) y la derecha los hi-hats (pads 3 y 4). Trabaja sobre todo con índice y medio. Los pads se colorean: azul = mano izquierda, naranja = derecha.',
+    text: 'Regla de partida: la mano izquierda toca kick y snare (fila de abajo, pads 1 y 2) y la derecha los hi-hats (pads 3 y 4). Trabaja sobre todo con índice y medio. Los pads se colorean: azul = mano izquierda, verde = derecha.',
   },
   {
     title: 'Cuenta en voz alta',
